@@ -154,6 +154,18 @@ paths:
         Returns one page of the current user's items, newest first.
         Unknown query parameters are ignored. A page past the last one
         returns an empty `items` array.
+
+        With `sortBy=rating`, items are sorted by rating in the `sortOrder`
+        direction, `asc` by default. Items without a rating come after all
+        rated items in both directions. Items with the same rating, and the
+        unrated items, stay newest first (by `createdAt`, then by higher
+        `id`). The status filter applies before sorting, and sorting covers
+        the whole filtered list before it is split into pages; the totals do
+        not change.
+
+        `sortBy` and `sortOrder` are case-sensitive. An unknown, empty or
+        repeated value of either, and `sortOrder` without `sortBy`, answer
+        with status 400.
       operationId: listMedia
       security:
         - sessionCookie: []
@@ -176,6 +188,21 @@ paths:
             minimum: 1
             maximum: 100
             default: 20
+        - name: sortBy
+          in: query
+          description: Sort the list by this field instead of newest first.
+          schema:
+            type: string
+            enum: [rating]
+        - name: sortOrder
+          in: query
+          description: |
+            Direction of the rating sort: `asc` is lowest first, `desc` is
+            highest first. Allowed only together with `sortBy`. If omitted
+            with `sortBy`, the direction is `asc`.
+          schema:
+            type: string
+            enum: [asc, desc]
       responses:
         "200":
           description: One page of items.
