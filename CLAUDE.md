@@ -3,6 +3,7 @@
 ## Docs
 
 - `PRD.md`: product scope, business rules and open questions. Read it before you change behaviour of auth or media items, and before you resolve an open question (ask the user; the PRD records their answer).
+- `ROADMAP.md`: planned tasks in priority order. Read it when you pick the next task or when the user refers to a roadmap task.
 
 ## Reuse before you add
 
