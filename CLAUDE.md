@@ -4,6 +4,7 @@
 
 - `PRD.md`: product scope, business rules and open questions. Read it before you change behaviour of auth or media items, and before you resolve an open question (ask the user; the PRD records their answer).
 - `ROADMAP.md`: planned tasks in priority order. Read it when you pick the next task or when the user refers to a roadmap task.
+- `docs/openapi.yaml`: OpenAPI description of every endpoint, served as Swagger UI at `/docs`. When you add, remove or change an endpoint (path, parameters, body, responses or auth), update it in the same change as the code.
 - `specs/`: one spec per feature (goal, done-when criteria, edge cases, scope). Read the feature's spec before you plan or implement it, and when you check that the feature is done.
 
 ## Reuse before you add

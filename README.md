@@ -43,6 +43,20 @@ Stack: Node.js 24, Express 5, Prisma 7 with SQLite, Zod 4.
 
 The demo user has 44 media items.
 
+## API documentation
+
+When the server is running:
+
+- Swagger UI: http://localhost:3000/docs
+- OpenAPI description: http://localhost:3000/docs/openapi.yaml
+
+To send requests from Swagger UI as the demo user:
+
+1. Open http://localhost:3000/docs.
+2. Open `POST /auth/login`, click "Try it out", then "Execute". The example body holds the demo user.
+3. Open `GET /media`, click "Try it out", then "Execute". The browser sends the session cookie automatically.
+4. When you are done, run `POST /auth/logout` the same way.
+
 ## Try it with curl
 
 The API uses a session cookie. Log in and save the cookie to `cookies.txt`:

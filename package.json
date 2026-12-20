@@ -6,6 +6,9 @@
   "engines": {
     "node": ">=24"
   },
+  "scarfSettings": {
+    "enabled": false
+  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/cookie-parser": "^1.4.10",
@@ -31,6 +34,7 @@
     "http-errors": "^2.0.1",
     "pino": "^10.4.0",
     "pino-http": "^11.0.0",
+    "swagger-ui-dist": "^5.36.0",
     "zod": "^4.6.7"
   },
   "scripts": {
