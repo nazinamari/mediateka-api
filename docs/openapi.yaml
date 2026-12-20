@@ -163,9 +163,18 @@ paths:
         the whole filtered list before it is split into pages; the totals do
         not change.
 
+        `type` returns only items of one type. It combines with `status`
+        by AND: an item is listed only when it matches both. Filters apply
+        first, then sorting covers the whole filtered list, then the list is
+        split into pages; `totalItems` and `totalPages` count only the
+        matching items.
+
         `sortBy` and `sortOrder` are case-sensitive. An unknown, empty or
         repeated value of either, and `sortOrder` without `sortBy`, answer
         with status 400.
+
+        `type` is case-sensitive. An unknown, empty or repeated value of
+        `type`, even a repeat of the same value, answers with status 400.
       operationId: listMedia
       security:
         - sessionCookie: []
@@ -175,6 +184,13 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: type
+          in: query
+          description: |
+            Return only items of this type. One value per request;
+            combines with `status` by AND.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: page
           in: query
           schema:
